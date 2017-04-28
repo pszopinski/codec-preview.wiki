@@ -44,7 +44,7 @@ Added a class that creates a new thread for a FFMPEG command and executes it. No
 
 **Author: Kamil Kurp**
 
-I decided on using VLC for video playback from now on. There is a library that provides an easy to use interface between Qt and VLC called vlc-qt. I compiled the library for Windows and redone the project from the ground up. I removed the OpenCV dependency completely (since we’re not reading frame by frame anymore). Video player, command line thread, and image conversion classes were not needed either. The VLC player is used for both raw and encoded views. The encoded view can be read from an UDP stream directly now. The command line thread is run using a Qt inner mechanism.
+I decided on using VLC for video playback from now on. There is a library that provides an easy to use interface between Qt and VLC called vlc-qt. I compiled the library for Windows and redone the project from the ground up. I removed the OpenCV dependency completely (since we’re not reading frame by frame anymore). Video player, command line thread, and image conversion classes were not needed either. The VLC player is used for both raw and encoded views. The encoded view can be read from an UDP stream directly now. The command line thread is ran using a Qt inner mechanism.
 
 **April 24, 2017**
 
