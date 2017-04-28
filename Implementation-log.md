@@ -1,45 +1,67 @@
 **March 25, 2017**
+
 **Author: Kamil Kurp**
+
 We decided on using Qt framework as the graphical user interface of our application. We made it our objective that we display the default camera output and the encoded camera output side by side. The first major problem that ocurred was displaying the camera output in multiple places. Qt framework doesn’t allow the camera resource to be used by more than one video player. We needed help from an outside library.
 
 **March 30, 2017**
+
 **Author: Kamil Kurp**
+
 OpenCV is a library that focuses on computer vision, although it can be used for many different purposes, one of them is getting camera output frame by frame. After many tries I finally compiled OpenCV for my Windows environment. I set up the Qt widget so that it refreshes at 60 FPS rate. Conversion between OpenCV image container and Qt image container was needed. The final result was side by side view of the default camera output. I also compiled and added to the project a library called libavcodec (part of FFMPEG project) with intention on using it for encoding.
 
 **April 1, 2017**
+
 **Author: Kamil Kurp**
+
 I used the libavcodec library to encode a camera stream and save it to a mp4 file. The recording starts on application launch and ends on pushing a buton. Since the library is very low level, and proper library documentation is either lacking or hard to find, I opted to search for a better solution when it comes to encoding and decoding video streams. I also added system specific linker settings for the project so it can be launched on Linux based systems out of the box too.
 
 **April 2, 2017**
+
 **Author: Kamil Kurp**
+
 I split the code into multiple classes (previously everything was in a single class). I added classes for image conversion and video encoding.
 
 **April 8, 2017**
+
 **Author: Kamil Kurp**
+
 I added menu options for picking a video file to play and to get camera input, so the user can decide on either option and so it doesn’t start playing video on application launch. The encoded video is no longer saved to a file, the encoding method is to be changed. I added a new class that uses OpenCV camera capture capabilities to play videos using Qt components, it has the ability to make a separate thread for each player and to stop and resume playback. A new problem surfaced with the application crashing on swapping between file and camera inputs. I also changed the naming convention for variables and methods to be more consistent.
 
 **April 10, 2017**
+
 **Author: Kamil Kurp**
+
 We decided to use the FFMPEG command line tool to encode a video stream. The way its going to work is we run a thread with a FFMPEG command that encodes the stream and sends it over  network to localhost. We receive the stream in the application and display it. It seems to be the most effective way to use FFMPEG to display encoded video without using its low level API. All that needs to be done now is we need FFMPEG commands for each codec, taking in consideration the options inputed by the user. I made a testing directory for receiving a video stream over TCP socket using Qt’s built-in network tools.
 
 **April 10, 2017**
+
 **Author: Kamil Kurp**
+
 Added a class that creates a new thread for a FFMPEG command and executes it. Now the application runs the command by itself and receives it using a TCP socket server. A serious problem came to light: the encoded view’s playback seems to be very slow, and even slower the bigger the windows is for some reason. Its either the ineffective way the frames are received or the way I play the video frame by frame that causes this issue. Reading frame by frame may not be needed after all, since a higher level way of doing it may give the same results.
 
 **April 13, 2017**
+
 **Author: Kamil Kurp**
+
 I decided on using VLC for video playback from now on. There is a library that provides an easy to use interface between Qt and VLC called vlc-qt. I compiled the library for Windows and redone the project from the ground up. I removed the OpenCV dependency completely (since we’re not reading frame by frame anymore). Video player, command line thread, and image conversion classes were not needed either. The VLC player is used for both raw and encoded views. The encoded view can be read from an UDP stream directly now. The command line thread is run using a Qt inner mechanism.
 
 **April 24, 2017**
+
 **Author: Kamil Kurp**
+
 Added camera input playback. The camera view cannot be displayed and encoded at once when using VLC. Possible workaround could be sending a UDP stream to multiple output ports and then reading by the application separately.
 
 **April 25, 2017**
+
 **Author: Kamil Kurp**
+
 Fixed a problem with playing videos multiple times without restarting the application. Fixed a problem with application crashing every time before exiting. Now the encoded view is reading UDP at all times, might need to fix this sometime in the future.
 
 **April 27, 2017**
+
 **Author: Kamil Kurp**
+
 The stream is now sent to two ports at once, this is done because you can’t seem to be able to display video and use the ffprobe command on it (its already consumed). I needed a separate stream to be able to analizę the outputed frames with ffprobe. I was able to display types of recently shown frames underneath the video in a small text box. The ffprobe command is ran as a Qt proces and the standard output is processed to extract frame types.
 
 
