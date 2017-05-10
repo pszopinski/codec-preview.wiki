@@ -58,10 +58,10 @@ Added camera input playback. The camera view cannot be displayed and encoded at 
 
 Fixed a problem with playing videos multiple times without restarting the application. Fixed a problem with application crashing every time before exiting. Now the encoded view is reading UDP at all times, might need to fix this sometime in the future.
 
+---
+
 **April 27, 2017**
 
 **Author: Kamil Kurp**
 
 The stream is now sent to two ports at once, this is done because you can’t seem to be able to display video and use the ffprobe command on it (its already consumed). I needed a separate stream to be able to analizę the outputed frames with ffprobe. I was able to display types of recently shown frames underneath the video in a small text box. The ffprobe command is ran as a Qt proces and the standard output is processed to extract frame types.
-
-
