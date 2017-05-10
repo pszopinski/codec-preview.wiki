@@ -86,6 +86,28 @@ The stream is now sent to two ports at once, this is done because you can’t se
 
 ---
 
+**May 6, 2017**
+
+**Author: Paweł Szopiński**
+
+I made camera reading code platform-dependent. It now uses `dshow` on Windows and `v4l2` on Linux.
+
+---
+
+**May 10, 2017**
+
+**Author: Paweł Szopiński**
+
+It is now possible to see the raw camera data and the encoded stream at once. To achieve that, we run a ffmpeg command that streams the raw camera data to a UDP stream, and the encoded video to another UDP stream. We then access those streams to display them side by side.
+
+This approach has some issues on my Linux machine. It seems that the local UDP socket is unreliable and looses some packets. In effect, the video has many artefacts. This problem did not occur on Windows, our target platform, and thus will be addressed at a later date.
+
+Apart from that, the code now uses `QCameraInfo` class for obtaining information about the default camera device. Also, the code now uses new signal syntax, which was introduced in Qt5.
+
+I began to work on a new *broadcast* branch. I plan to separate various parts of the application and use a single `broadcast(...)` function to configure playback.
+
+---
+
 **May 10, 2017**
 
 **Author: Paweł Szopiński**
