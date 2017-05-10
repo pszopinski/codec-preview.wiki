@@ -92,14 +92,16 @@ The stream is now sent to two ports at once, this is done because you can’t se
 
 Plan for the foreseeable future is as follows:
 
-* Merge Piotr's branch (ffmpeg commands for various codecs) to master.
-* Separate video playback, video encoding, codecs and input methods in the *broadcast* branch.
-* Beautify the code with clang-format. The clang-format definition is below.
+* Merge Piotr's branch (ffmpeg commands for various codecs) to *master*.
+* Decouple video playback, video encoding, codecs and input methods in the *broadcast* branch.
+* Beautify the code with clang-format, using the following definition.
 
-    BasedOnStyle: LLVM
-    IndentWidth: 4
-    BreakStringLiterals: false
+  ```
+  BasedOnStyle: LLVM
+  IndentWidth: 4
+  BreakStringLiterals: false
+  ```
 
-* Create CodecTab class and its subclasses, containing widgets appropriate to given codec. A CodecTab shall have getCodec(), getFormat(), getCodecParameters() methods, among others. These will be used by the broadcast function to configure playback.
+* Create CodecTab class and its subclasses, containing widgets appropriate to given codec. A CodecTab shall have `getCodec()`, `getFormat()`, `getCodecParameters()` methods, among others. These will be used to create a command string that will be then passed the `broadcast` function to configure playback.
 
-We have decided that we will try to do the above things until the tenth of May.
+We have decided to try to implement these items until the tenth of May.
