@@ -127,3 +127,11 @@ Plan for the foreseeable future is as follows:
 * Create CodecTab class and its subclasses, containing widgets appropriate to given codec. A CodecTab shall have `getCodec()`, `getFormat()`, `getCodecParameters()` methods, among others. These will be used to create a command string that will be then passed the `broadcast` function to configure playback.
 
 We have decided to try to implement these items until the tenth of May.
+
+---
+
+**May 12, 2017**
+
+**Author: Paweł Szopiński**
+
+I did some work on the *broadcast* branch. I created two static member functions for generating appropriate `ffmpeg` and `ffprobe` commands. `openFile` function now uses `broadcast` in a crude way, but it works.
