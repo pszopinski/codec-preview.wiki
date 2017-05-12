@@ -135,3 +135,5 @@ We have decided to try to implement these items until the tenth of May.
 **Author: Paweł Szopiński**
 
 I did some work on the *broadcast* branch. I created two static member functions for generating appropriate `ffmpeg` and `ffprobe` commands. `openFile` function now uses `broadcast` in a crude way, but it works.
+
+I had also created a *media* branch to which I uploaded six public domain videos. There are MJPEG-encoded, have a frame rate of 25 and each is available in three resolutions: 1920x1080, 1280x720 and 640x360. The total size of the videos exceeds 500 megabytes.
