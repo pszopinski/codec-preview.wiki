@@ -144,4 +144,4 @@ I had also created [codec-preview-media](https://github.com/gorge-raccoon/codec-
 
 **Author: Paweł Szopiński**
 
-I made the `broadcast` function into a slot. Input file and encoder information is being held in the main window object, and the `broadcast` function accesses those. This is a more event-driven and Qt-like approach.
+I made the `broadcast` function into a slot. Input file information is being held in the main window object, and encoder data is being held in codec tabs. The `broadcast` function accesses those. This is a more event-driven and Qt-like approach.
