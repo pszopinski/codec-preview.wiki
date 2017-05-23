@@ -130,6 +130,14 @@ We have decided to try to implement these items until the tenth of May.
 
 ---
 
+**May 11, 2017**
+
+**Author: Kamil Kurp**
+
+Merged branches for adding codecs and for broadcast to the master branch, removed all of the now useless branches. Added global variables for streaming adresses and ports. Cleaned up the code in a minor way. Objectives for the near future are to: make the raw video streamed to the network as it is already with the encoded video; make the broadcast method more universal; format the code to be more concise; make codec tab classes be inherited from QWidget.
+
+---
+
 **May 12, 2017**
 
 **Author: Paweł Szopiński**
@@ -140,8 +148,48 @@ I had also created [codec-preview-media](https://github.com/gorge-raccoon/codec-
 
 ---
 
+**May 12, 2017**
+
+**Author: Kamil Kurp**
+
+Added widgets for each codec tab. Revamped the codec classes.
+
+---
+
 **May 13, 2017**
 
 **Author: Paweł Szopiński**
 
 I made the `broadcast` function into a slot. Input file information is being held in the main window object, and encoder data is being held in codec tabs. The `broadcast` function accesses those. This is a more event-driven and Qt-like approach.
+
+---
+
+**May 13, 2017**
+
+**Author: Kamil Kurp**
+
+Minor improvements to the code: codec tabs are now kept inside a vector collection. Made variable names more precise.
+
+---
+
+**May 15, 2017**
+
+**Author: Kamil Kurp**
+
+Made the codec tabs inherited from the widget class and also made them have separate GUI forms. Modifying the GUI forms changes the apprearance of the tabs in the main GUI. In each of those tabs there are to be controls for changing parameters both universal between codecs and specific to the currently picked codec. Fixed MJPEG encoding and fluent swapping between files, and between files and camera.
+
+---
+
+**May 16, 2017**
+
+**Author: Kamil Kurp**
+
+Impoved debug messages, added parameter fields for each ffmpeg parameters inside codec classes. Streaming is now performed as multicast. Fixed probe command. New problem: skipping of frame types.
+
+---
+
+**May 23, 2017**
+
+**Author: Kamil Kurp**
+
+Fixed the frame types skipping problem by removing the preset parameter.
