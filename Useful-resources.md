@@ -1,15 +1,15 @@
-* Dokumentacja VLC
+* VLC documentation
 
 [http://www.videolan.org/doc/](http://www.videolan.org/doc/)
-* Dokumentacja VLC-Qt
+* VLC-Qt documentation
 
 [https://vlc-qt.tano.si/reference/](https://vlc-qt.tano.si/reference/)
-* Dokumentacja OpenCV
+* OpenCV documentation
 
 [http://docs.opencv.org/](http://docs.opencv.org/)
-* Dokumentacja ffmpeg
+* ffmpeg documentation
 
 [https://ffmpeg.org/ffmpeg.html](https://ffmpeg.org/ffmpeg.html)
-* Dokumentacja Qt
+* Qt documentation
 
 [http://doc.qt.io/](http://doc.qt.io/)
