@@ -193,3 +193,69 @@ Impoved debug messages, added parameter fields for each ffmpeg parameters inside
 **Author: Kamil Kurp**
 
 Fixed the frame types skipping problem by removing the preset parameter.
+
+---
+
+**June 2, 2017**
+
+**Author: Kamil Kurp**
+
+It turns out the encoder option that determined a codec to use was missing. The bug caused the video to be not encoded in any way and on top of that it caused massive video delay. I fixed the bug and temporarily reverted to localhost streaming from multicast so as not to pollute the network everytime the application is ran.
+
+---
+
+**June 6, 2017**
+
+**Author: Kamil Kurp**
+
+Fixed frame types which haven't been working properly recently. Added a parameter for frame resolution.
+
+---
+
+**June 15, 2017**
+
+**Author: Kamil Kurp**
+
+Added more parameters: frame rate, codec name, bit rate, aspect ratio.
+
+---
+
+**June 17, 2017**
+
+**Author: Kamil Kurp**
+
+Added parameter for CRF, added a parameter map instead of a string list, it has parameter name for key, and parameter value for value. Created a separate widget for video info.
+
+---
+
+**June 17, 2017**
+
+**Author: Kamil Kurp**
+
+Added parameter for CRF, added a parameter map instead of a string list, it has parameter name for key, and parameter value for value. Created a separate widget for video info.
+
+---
+
+**June 18, 2017**
+
+**Author: Kamil Kurp**
+
+Refactored the code in a major way, I split code into separate classes (separate widgets). I created classes for video info, codec tabs, video playback and main window. Those widgets contain each other to make a logical whole. I also created a widget thats included in every tab that contains common parameters for all tabs.
+
+---
+
+**June 21, 2017**
+
+**Author: Kamil Kurp**
+
+Provided support for high resolution displays, large widgets are no longer needed for compromise. Also added parameters for bitrate, minrate, maxrate, buffer size and qscale. Split parameters into specific for codecs and common parameters.
+
+---
+
+**June 28, 2017**
+
+**Author: Kamil Kurp**
+
+Now the camera handle is properly extracted with ffmpeg, so it is no longer hardcoded and works on any Windows system.
+I thinned out some debug messages to make it less clumped up. Fixed formatting and changed comments to be in the same format. Commented on less understandable code. Added uniform order of fields and methods in headers.
+
