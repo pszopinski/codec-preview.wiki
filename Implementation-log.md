@@ -30,6 +30,14 @@ I split the code into multiple classes (previously everything was in a single cl
 
 ---
 
+**April 7, 2017**
+
+**Author: Piotr Puszkarski**
+
+I found out how to get video from file. I created prototype of reading from file.
+
+---
+
 **April 8, 2017**
 
 **Author: Kamil Kurp**
@@ -86,11 +94,26 @@ The stream is now sent to two ports at once, this is done because you can’t se
 
 ---
 
+**May 2, 2017**
+
+**Author: Piotr Puszkarski**
+
+I created prototype of codec classes structure. Additionally i added tabs for switching codecs but switching's got bug and there's no always showing enconding video after codec changed.
+---
+
 **May 6, 2017**
 
 **Author: Paweł Szopiński**
 
 I made camera reading code platform-dependent. It now uses `dshow` on Windows and `v4l2` on Linux.
+
+---
+
+**May 10, 2017**
+
+**Author: Piotr Puszkarski**
+
+I created ffmpeg commands for encoding in every codec. 
 
 ---
 
@@ -212,11 +235,35 @@ Fixed frame types which haven't been working properly recently. Added a paramete
 
 ---
 
+**June 8, 2017**
+
+**Author: Piotr Puszkarski**
+
+I created prototype of comparing many codecs. Now It is possible to compare two codecs.
+
+---
+
+**June 10, 2017**
+
+**Author: Piotr Puszkarski**
+
+I fixed displaying four players(video didn't displayed). Selecting codecs works properly now(can check max 3). 
+
+---
+
 **June 15, 2017**
 
 **Author: Kamil Kurp**
 
 Added more parameters: frame rate, codec name, bit rate, aspect ratio.
+
+---
+
+**June 17-18, 2017**
+
+**Author: Piotr Puszkarski**
+
+Working with Kamil Kurp on adding dynamic parameters for codecs.
 
 ---
 
