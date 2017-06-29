@@ -98,7 +98,7 @@ The stream is now sent to two ports at once, this is done because you can’t se
 
 **Author: Piotr Puszkarski**
 
-I created prototype of codec classes structure. Additionally i added tabs for switching codecs but switching's got bug and there's no always showing enconding video after codec changed.
+I created prototype of codec classes structure. Additionally i added tabs for switching codecs but switching's got bug and there's no always showing enconding video after changing a codec.
 
 ---
 
